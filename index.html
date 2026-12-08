@@ -287,13 +287,6 @@ footer span { color: var(--accent); }
 }
 </style>
 </head>
-    <div id="custom-menu">
-    <div class="menu-item">Copy</div>
-    <div class="menu-item">Paste</div>
-    <div class="menu-divider"></div>
-    <div class="menu-item" onclick="location.reload()">Reload Page</div>
-  </div>
-
 <body>
 <header>
 <nav>
@@ -766,35 +759,6 @@ footer span { color: var(--accent); }
     draw();
 })();
 </script>
-    <script>
-    const menu = document.getElementById('custom-menu');
-
-    document.addEventListener('contextmenu', (e) => {
-      e.preventDefault();
-
-      menu.style.display = 'block';
-
-      const menuWidth = menu.offsetWidth;
-      const menuHeight = menu.offsetHeight;
-      const x = (e.clientX + menuWidth > window.innerWidth) 
-        ? window.innerWidth - menuWidth - 5 
-        : e.clientX;
-      const y = (e.clientY + menuHeight > window.innerHeight) 
-        ? window.innerHeight - menuHeight - 5 
-        : e.clientY;
-
-      menu.style.left = `${x}px`;
-      menu.style.top = `${y}px`;
-    });
-
-    document.addEventListener('click', () => {
-      menu.style.display = 'none';
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') menu.style.display = 'none';
-    });
-  </script>
   <script>(function() {const params = new URLSearchParams(window.location.search); if (params.get("comic") === "true") {document.body.style.fontFamily = "'Comic Sans MS', 'Chalkboard SE', cursive";}})();</script>
 </body>
 </html>
